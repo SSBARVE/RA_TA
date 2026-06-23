@@ -1,5 +1,6 @@
 import httpx
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
 from mcp.client.streamable_http import streamable_http_client
@@ -62,6 +63,14 @@ async def lifespan(app: FastAPI):
         print("Shutting down application backend...")
 
 app = FastAPI(title="MIT Assistant", version="0.1", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def root():
